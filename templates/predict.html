@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Predict – Lung Cancer Segmentation{% endblock %}
+
+{% block content %}
+<div class="predict-page">
+    <h1>Segmentation prediction</h1>
+    <p class="subtitle">Upload a chest or lung image (PNG, JPG, JPEG, BMP, or TIFF) to generate an AI segmentation mask for clinical decision support.</p>
+
+    <form action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data" id="predict-form">
+        <div class="upload-card">
+            <div class="upload-zone" id="upload-zone">
+                <input type="file" name="image" id="file-input" accept="image/*" required>
+                <div class="icon">📁</div>
+                <p><strong>Click or drag</strong> an image here</p>
+                <p id="file-name" class="file-name"></p>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="submit-btn" disabled>Predict</button>
+                <a href="{{ url_for('predict') }}" class="btn btn-secondary">Clear</a>
+            </div>
+        </div>
+    </form>
+
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    {% if result %}
+    <section class="result-section">
+        <h2>Result</h2>
+        <div class="result-images">
+            <div class="result-item">
+                <img src="data:image/png;base64,{{ result.original_b64 }}" alt="Uploaded image">
+                <span class="label">Uploaded image</span>
+            </div>
+            <div class="result-item">
+                <img src="data:image/png;base64,{{ result.mask_b64 }}" alt="Predicted mask">
+                <span class="label">Predicted mask</span>
+            </div>
+        </div>
+
+        <div class="precaution-section">
+            <h2>Clinical interpretation & next steps</h2>
+            <ul class="precaution-list">
+                {% for item in precautions %}
+                <li>
+                    <strong>{{ item.title }}</strong>
+                    {{ item.text }}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if precautions and not result and not error %}
+    <div class="precaution-section">
+        <h2>Clinical use guidelines</h2>
+        <ul class="precaution-list">
+            {% for item in precautions %}
+            <li>
+                <strong>{{ item.title }}</strong>
+                {{ item.text }}
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    var zone = document.getElementById('upload-zone');
+    var input = document.getElementById('file-input');
+    var fileName = document.getElementById('file-name');
+    var submitBtn = document.getElementById('submit-btn');
+
+    function setFile(name) {
+        fileName.textContent = name ? name : '';
+        submitBtn.disabled = !name;
+    }
+
+    zone.addEventListener('click', function () { input.click(); });
+
+    zone.addEventListener('dragover', function (e) {
+        e.preventDefault();
+        zone.classList.add('dragover');
+    });
+    zone.addEventListener('dragleave', function () {
+        zone.classList.remove('dragover');
+    });
+    zone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        zone.classList.remove('dragover');
+        var files = e.dataTransfer.files;
+        if (files.length) {
+            input.files = files;
+            setFile(files[0].name);
+        }
+    });
+
+    input.addEventListener('change', function () {
+        setFile(this.files.length ? this.files[0].name : '');
+    });
+})();
+</script>
+{% endblock %}

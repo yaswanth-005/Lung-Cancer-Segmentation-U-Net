@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Resources – LungSeg{% endblock %}
+
+{% block content %}
+<div class="page-content">
+    <h1>Resources</h1>
+    <p class="subtitle">Guidance for clinicians and technical users</p>
+
+    <section class="content-block">
+        <h2>For clinicians</h2>
+        <ul class="content-list">
+            <li>Use segmentation outputs as one input among others (history, prior studies, lab values) when forming a differential or planning follow-up.</li>
+            <li>Correlate AI-generated masks with the full-resolution study and other modalities when available.</li>
+            <li>Document in the report that AI-assisted segmentation was used, in line with your facility’s policies.</li>
+            <li>Escalate uncertain or discordant cases through your usual clinical pathways.</li>
+        </ul>
+    </section>
+
+    <section class="content-block">
+        <h2>Supported inputs</h2>
+        <p>Accepted formats: PNG, JPG, JPEG, BMP, TIFF. Images are converted to grayscale and resized to 256×256 for model input. For best results, use images that are already cropped or centered on the region of interest (e.g., chest X-ray or lung window).</p>
+    </section>
+
+    <section class="content-block">
+        <h2>Limitations</h2>
+        <ul class="content-list">
+            <li>The model was trained on specific datasets; performance may vary on different acquisition protocols or populations.</li>
+            <li>Segmentation is not a substitute for diagnosis. It does not detect or stage disease by itself.</li>
+            <li>Quality of the output depends on input image quality and appropriate use within the intended workflow.</li>
+        </ul>
+    </section>
+
+    <section class="content-block">
+        <h2>Further reading</h2>
+        <p>For background on U-Net and medical image segmentation, we recommend reviewing the relevant literature on deep learning in radiology and your institution’s guidelines on AI-assisted tools in clinical practice.</p>
+    </section>
+</div>
+{% endblock %}

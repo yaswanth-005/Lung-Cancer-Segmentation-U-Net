@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}LungSeg – AI-Powered Lung Segmentation{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-inner">
+        <h1>Lung Cancer Segmentation</h1>
+        <p class="tagline">Clinical decision-support for lung imaging. Upload a chest or lung image to generate a segmentation mask and support reporting and follow-up workflows.</p>
+        <div class="hero-actions">
+            <a href="{{ url_for('predict') }}" class="hero-cta">Run segmentation →</a>
+            <a href="{{ url_for('about') }}" class="hero-secondary">About LungSeg</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-card">
+                <span class="stat-number">U-Net</span>
+                <span class="stat-label">Deep segmentation model</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">256×256</span>
+                <span class="stat-label">Standardized input</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">Decision support</span>
+                <span class="stat-label">For qualified clinicians</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-grid">
+    <div class="section-header fade-in">
+        <h2>Why LungSeg</h2>
+        <p>LungSeg delivers consistent, automated segmentation of lung structures from chest and lung images. It is designed to integrate into your workflow and support radiologists and clinicians with clear, interpretable outputs.</p>
+    </div>
+    <div class="feature-grid">
+        <article class="feature-card fade-in">
+            <h3>Clinical decision support</h3>
+            <p>Generate segmentation masks to inform reporting, follow-up planning, and communication with referring physicians. Use outputs alongside your existing protocols and judgment.</p>
+        </article>
+        <article class="feature-card fade-in delay-1">
+            <h3>Transparent pipeline</h3>
+            <p>Built on a U-Net architecture with standardized preprocessing. Inputs are resized and normalized in a documented way so you know exactly what the model sees.</p>
+        </article>
+        <article class="feature-card fade-in delay-2">
+            <h3>Immediate results</h3>
+            <p>Upload an image and view the original alongside the predicted mask in one place. No need to switch tools for a quick read or teaching case.</p>
+        </article>
+    </div>
+</section>
+
+<section id="how-it-works" class="section">
+    <div class="workflow fade-in">
+        <h2>How it works</h2>
+        <p>LungSeg runs a trained U-Net model on your uploaded image and returns a binary segmentation mask. The pipeline:</p>
+        <ol>
+            <li><strong>Upload</strong> a lung or chest image (PNG, JPG, JPEG, BMP, or TIFF).</li>
+            <li><strong>Preprocess</strong> by converting to grayscale, resizing to 256×256, and normalizing pixel values.</li>
+            <li><strong>Predict</strong> using the U-Net model to obtain a probability map for each pixel.</li>
+            <li><strong>Binarize</strong> the output using a threshold (0.5) to create a clean mask.</li>
+            <li><strong>Visualize</strong> the original image alongside the predicted mask in the browser.</li>
+        </ol>
+        <p>Processing runs in your environment so image data stays under your control. For technical details, see <a href="{{ url_for('about') }}">About</a> and <a href="{{ url_for('resources') }}">Resources</a>.</p>
+    </div>
+    <div class="cta-row fade-in">
+        <a href="{{ url_for('predict') }}" class="hero-cta">Run segmentation →</a>
+    </div>
+</section>
+
+<section class="section section-grid">
+    <div class="section-header fade-in">
+        <h2>Responsible use</h2>
+        <p>LungSeg is an AI-assisted tool. Use it within your clinical workflow and institutional policies. Interpretation and diagnosis remain the responsibility of qualified healthcare professionals.</p>
+    </div>
+    <div class="feature-grid small">
+        <article class="feature-card fade-in">
+            <h3>Support, not replace</h3>
+            <p>Segmentation masks aid review and reporting. They do not constitute a diagnosis. Always correlate with the full study and clinical context.</p>
+        </article>
+        <article class="feature-card fade-in delay-1">
+            <h3>Data and validation</h3>
+            <p>Use images and workflows consistent with your facility’s data governance. Ensure appropriate validation and oversight when integrating AI tools.</p>
+        </article>
+        <article class="feature-card fade-in delay-2">
+            <h3>Documentation</h3>
+            <p>Document use of AI-assisted segmentation in reports as required by your institution. Escalate uncertain cases through normal clinical pathways.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

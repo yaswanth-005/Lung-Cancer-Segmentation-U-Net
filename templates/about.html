@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}About – LungSeg{% endblock %}
+
+{% block content %}
+<div class="page-content">
+    <h1>About LungSeg</h1>
+    <p class="subtitle">AI-powered lung segmentation for clinical decision support</p>
+
+    <section class="content-block">
+        <h2>Our mission</h2>
+        <p>LungSeg is a clinical decision-support platform that uses deep learning to segment lung structures from chest and lung imaging. It is designed to assist radiologists and clinicians by providing consistent, automated segmentation masks that can inform reporting and follow-up workflows.</p>
+    </section>
+
+    <section class="content-block">
+        <h2>Technology</h2>
+        <p>Our segmentation engine is built on a U-Net architecture trained on annotated lung imaging data. The model takes a single grayscale image, standardizes it to 256×256, and outputs a pixel-level mask indicating regions of interest. The pipeline runs securely within your environment so that image data does not leave your control.</p>
+    </section>
+
+    <section class="content-block">
+        <h2>Intended use</h2>
+        <p>LungSeg is intended for use by qualified healthcare professionals as an aid in the review and analysis of chest and lung images. It is not intended to replace clinical judgment, histopathology, or other diagnostic procedures. All findings should be interpreted in the context of the full clinical picture and institutional protocols.</p>
+    </section>
+
+    <section class="content-block">
+        <h2>Contact</h2>
+        <p>For technical support, validation documentation, or integration inquiries, please use your institution’s designated channel or refer to the <a href="{{ url_for('resources') }}">Resources</a> page for further guidance.</p>
+    </section>
+</div>
+{% endblock %}
