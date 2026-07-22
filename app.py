@@ -4,6 +4,7 @@ Lung Cancer Segmentation - Flask Web Application
 import os
 import io
 import base64
+import gdown
 import numpy as np
 from PIL import Image
 from flask import Flask, render_template, request, jsonify, redirect, url_for
@@ -11,7 +12,12 @@ from werkzeug.utils import secure_filename
 
 # Lazy load model to avoid loading on import
 model = None
-MODEL_PATH = os.path.join(os.path.dirname(__file__), 'unet_model.h5')
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, 'unet_model.h5')
+
+MODEL_FILE_ID = '1B6bggO64dqjgMXCY3wjufY-27qIlv1W3'
+MODEL_URL = f'https://drive.google.com/uc?id={MODEL_FILE_ID}'
 UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), 'static', 'uploads')
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'bmp', 'tiff'}
 
@@ -24,14 +30,39 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 
 def get_model():
-    """Load Keras model once."""
+    """Download the model if needed and load it once."""
     global model
+
     if model is None:
         try:
+            if not os.path.exists(MODEL_PATH):
+                print("Downloading U-Net model from Google Drive...")
+
+                gdown.download(
+                    MODEL_URL,
+                    MODEL_PATH,
+                    quiet=False
+                )
+
+            if not os.path.exists(MODEL_PATH):
+                raise RuntimeError("Model download failed.")
+
+            print("Loading U-Net model...")
+
             from tensorflow.keras.models import load_model
-            model = load_model(MODEL_PATH, compile=False)
+
+            model = load_model(
+                MODEL_PATH,
+                compile=False
+            )
+
+            print("U-Net model loaded successfully.")
+
         except Exception as e:
-            raise RuntimeError(f"Could not load model from {MODEL_PATH}. Error: {e}")
+            raise RuntimeError(
+                f"Could not download or load the model. Error: {e}"
+            )
+
     return model
 
 
