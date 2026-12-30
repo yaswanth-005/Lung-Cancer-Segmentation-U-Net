@@ -61,6 +61,17 @@ The trained model is integrated with a **Flask web application**, allowing users
 
 ---
 
+## 📊 Results
+
+Dataset: [pidata-new-names (Kaggle)](https://www.kaggle.com/datasets/piyushsamant11/pidata-new-names). Trained for 20 epochs.
+
+| Metric (final epoch) | Train | Validation |
+|---|---|---|
+| Dice score | 0.811 | 0.778 |
+| IoU | 0.683 | 0.638 |
+
+---
+
 ## 🧠 Model Architecture
 
 This project uses the **U-Net architecture**, a convolutional neural network architecture commonly used for image segmentation tasks.
@@ -110,7 +121,7 @@ Display Segmentation Result
 ## 📂 Project Structure
 
 ```text
-Lung-Cancer-Segmentation-Using-Deep-Learning/
+Lung-Cancer-Segmentation-U-Net/
 │
 ├── static/
 │   ├── css/
@@ -125,7 +136,7 @@ Lung-Cancer-Segmentation-Using-Deep-Learning/
 │   ├── predict.html
 │   └── resources.html
 │
-├── Copy_of_Lung_cancer_Segmentation.ipynb
+├── lung_cancer_segmentation.ipynb
 ├── app.py
 ├── requirements.txt
 ├── .gitignore
@@ -140,13 +151,13 @@ Lung-Cancer-Segmentation-Using-Deep-Learning/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/yaswanth-005/Lung-Cancer-Segmentation-Using-Deep-Learning.git
+git clone https://github.com/yaswanth-005/Lung-Cancer-Segmentation-U-Net.git
 ```
 
 ### 2. Navigate to the Project Directory
 
 ```bash
-cd Lung-Cancer-Segmentation-Using-Deep-Learning
+cd Lung-Cancer-Segmentation-U-Net
 ```
 
 ### 3. Create a Virtual Environment
@@ -200,7 +211,7 @@ Open the local address displayed in the terminal in your web browser.
 The repository includes a Jupyter Notebook containing the model development and experimentation workflow:
 
 ```text
-Copy_of_Lung_cancer_Segmentation.ipynb
+lung_cancer_segmentation.ipynb
 ```
 
 The notebook can be used to explore the data processing, model architecture, training, and segmentation workflow implemented for the project.
