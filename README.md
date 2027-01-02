@@ -1,5 +1,7 @@
 # 🫁 Lung Cancer Segmentation Using Deep Learning
 
+🚀 [Live demo](https://lung-cancer-segmentation-using-deep.onrender.com/)
+
 A deep learning-based web application designed to perform **lung image segmentation** using the **U-Net architecture**. The project combines medical image processing, deep learning, and a Flask-based web interface to demonstrate an AI-assisted image segmentation workflow.
 
 > **Note:** This project is intended for educational and research purposes only and is not a substitute for professional medical diagnosis.
